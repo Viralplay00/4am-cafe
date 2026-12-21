@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#173b32">
+<title>4AM Cafe | Online Food Ordering</title>
+<style>
+:root{--pine:#173b32;--pine2:#245344;--cream:#fff7e7;--gold:#d6a638;--ink:#29251e;--muted:#756d5d}
+*{box-sizing:border-box}body{margin:0;background:#e9e1d1;color:var(--ink);font-family:Georgia,'Times New Roman',serif}
+.hero{padding:34px 18px 28px;text-align:center;color:#fff;background:linear-gradient(150deg,rgba(13,42,35,.92),rgba(30,76,60,.9)),linear-gradient(30deg,#315b49,#173b32);border-bottom:5px solid var(--gold)}
+.mountain{font-size:34px;letter-spacing:7px;color:#f4d58b}.brand{font-size:clamp(42px,10vw,64px);font-weight:bold;letter-spacing:1px;margin:2px 0;color:#fff}.brand span{color:#e6b94f}.sub{font:600 12px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase}.tag{font-style:italic;font-size:18px;color:#f3dca9;margin-top:14px}
+.wrap{max-width:760px;margin:0 auto;padding:18px 14px 28px}.intro{text-align:center;color:var(--muted);font:13px Arial,sans-serif;letter-spacing:1px;margin:3px 0 18px}
+.section{background:var(--cream);border:1px solid #dfc994;border-radius:14px;margin:14px 0;overflow:hidden;box-shadow:0 5px 16px #473b2514}
+.section h2{margin:0;padding:13px 16px;background:var(--pine);color:#f8e8c1;font-size:22px;font-weight:normal;border-bottom:3px solid var(--gold)}
+.items{padding:8px 16px 12px}.item{display:flex;align-items:baseline;gap:8px;padding:8px 0;border-bottom:1px dashed #d7c9a9;font:16px Arial,sans-serif}.item:last-child{border:0}.name{flex:0 1 auto}.dots{flex:1;border-bottom:1px dotted #a99a7b;transform:translateY(-4px)}.price{font-weight:700;white-space:nowrap;color:var(--pine)}
+.order{margin:20px 0;padding:22px 16px;text-align:center;background:var(--pine);color:white;border-radius:16px;border:2px solid var(--gold)}
+.order h2{margin:0 0 8px;color:#f5d78f;font-size:25px}.order p{font:14px Arial,sans-serif;line-height:1.5}
+.btn{display:block;max-width:330px;margin:12px auto;padding:15px 18px;border-radius:999px;background:#25d366;color:#073b24;text-decoration:none;font:700 16px Arial,sans-serif}
+.phone{color:#f7e5bd;font:14px Arial,sans-serif}.footer{text-align:center;color:var(--muted);font:12px Arial,sans-serif;padding:8px 0 18px}
+
+.add-btn,.qty-btn,.action-btn{border:0;border-radius:20px;background:var(--gold);color:#173b32;font:700 13px Arial,sans-serif;padding:8px 12px;cursor:pointer;white-space:nowrap}
+.add-btn{margin-left:5px}
+.cart-box{background:var(--cream);border:1px solid #dfc994;border-radius:14px;margin:18px 0;padding:16px;box-shadow:0 5px 16px #473b2514}
+.cart-box h2{margin:0 0 12px;color:var(--pine);font-size:23px}
+.cart-empty{font:14px Arial,sans-serif;color:var(--muted);padding:8px 0}
+.cart-row{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px dashed #d7c9a9;font:14px Arial,sans-serif}
+.cart-row .cart-name{flex:1}
+.cart-row .cart-sub{font-weight:bold;color:var(--pine);white-space:nowrap}
+.qty-controls{display:flex;align-items:center;gap:8px}
+.qty-btn{padding:5px 10px}
+.total-line{display:flex;justify-content:space-between;font:700 18px Arial,sans-serif;color:var(--pine);padding:14px 0 4px}
+.checkout{margin-top:14px;border-top:1px solid #dfc994;padding-top:14px}
+.checkout label{display:block;font:700 13px Arial,sans-serif;color:var(--pine);margin:12px 0 5px}
+.checkout input,.checkout select{width:100%;padding:12px;border:1px solid #c9b98f;border-radius:9px;background:white;font:15px Arial,sans-serif}
+.location-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.location-actions .action-btn{flex:1}
+.map-note{font:12px Arial,sans-serif;color:var(--muted);line-height:1.5;margin:7px 0}
+.primary-order{display:block;width:100%;margin:16px 0 0;padding:14px;border:0;border-radius:25px;background:#25d366;color:#073b24;font:700 16px Arial,sans-serif;cursor:pointer}
+.secondary-btn{display:block;text-align:center;margin:10px auto 0;padding:12px;border-radius:25px;background:#e9e1d1;color:var(--pine);font:700 14px Arial,sans-serif;text-decoration:none}
+@media(max-width:480px){.item{flex-wrap:wrap}.item .dots{min-width:12px}.add-btn{padding:7px 10px}.item .name{max-width:58%}}
+
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="mountain">▲　🏔　▲</div>
+<div class="brand"><span>4AM</span> CAFE</div>
+<div class="sub">Online Food Ordering</div>
+<div class="tag">Good Food • Good Mood • Mountain Vibes</div>
+</header>
+<main class="wrap">
+<div class="intro">FRESHLY PREPARED • MADE WITH CARE • ORDER ONLINE</div>
+<section class="section"><h2>☕ Hot &amp; Cold Beverages</h2><div class="items">
+<div class="item menu-item" data-name="Tea" data-price="20"><span class="name">Tea</span><span class="dots"></span><span class="price">₹20</span><button class="add-btn" type="button" onclick="addItem(this)">+ Add</button></div>
+<div class="item menu-item" data-name="Masala Tea" data-price="25"><span class="name">Masala Tea</span><span class="dots"></span><span class="price">₹25</span><button class="add-btn" type="button" onclick="addItem(this)">+ Add</button></div>
+<div class="item menu-item" data-name="Coffee" data-price="30"><span class="name">Coffee</span><span class="dots"></span><span class="price">₹30</span><button class="add-btn" type="button" onclick="addItem(this)">+ Add</button></div>
+<div class="item menu-item" data-name="Lemon Ice Tea" data-price="60"><span class="name">Lemon Ice Tea</span><span class="dots"></span><span class="price">₹60</span><button class="add-btn" type="button" onclick="addItem(this)">+ Add</button></div>
+<div class="item menu-item" data-name="Iced Coffee" data-price="60"><span class="name">Iced Coffee</span><span class="dots"></span><span class="price">₹60</span><button class="add-btn" type="button" onclick="addItem(this)">+ Add</button></div>
+<div class="item menu-item" data-name="Fresh Lime Soda Water" data-price="60"><span class="name">Fresh Lime Soda Water</span><span class="dots"></span><span class="price">₹60</span><button class="add-btn" type="button" onclick="addItem(this)">+ Add</button></div>
+</div></section>
+<section class="section"><h2>🍳 Breakfast</h2><div class="items">
+<div class="item menu-item" data-name="Aloo Paratha" data-price="40"><span class="name">Aloo Paratha</span><span class="dots"></span><span class="price">₹40</span><button class="add-btn" type="button" onclick="addItem(this)">+ Add</button></div>
+<div class="item menu-item" data-name="Onion Paratha" data-price="50"><span class="name">Onion Paratha</span><span class="dots"></span><span class="price">₹50</span><button class="add-btn" type="button" onclick="addItem(this)">+ Add</button></div>
+<div class="item menu-item" data-name="Paneer Paratha" data-price="70"><span class="name">Paneer Paratha</span><span class="dots"></span><span class="price">₹70</span><button class="add-btn" type="button" onclick="addItem(this)">+ Add</button></div>
+<div class="item menu-item" data-name="Veg Sandwich" data-price="50"><span class="name">Veg Sandwich</span><span class="dots"></span><span class="price">₹50</span><button class="add-btn" type="button" onclick="addItem(this)">+ Add</button></div>
+<div class="item menu-item" data-name="Bread Omelette" data-price="60"><span class="name">Bread Omelette</span><span class="dots"></span><span class="price">₹60</span><button class="add-btn" type="button" onclick="addItem(this)">+ Add</button></div>
+<div class="item menu-item" data-name="Plain Omelette with Toast" data-price="60"><span class="name">Plain Omelette with Toast</span><span class="dots"></span><span class="price">₹60</span><button class="add-btn" type="button" onclick="addItem(this)">+ Add</button></div>
+<div class="item menu-item" data-name="Masala Omelette" data-price="70"><span class="name">Masala Omelette</span><span class="dots"></span><span class="price">₹70</span><button class="add-btn" type="button" onclick="addItem(this)">+ Add</button></div>
+</div></section>
+<section class="section"><h2>🍽 Fast Food &amp; Meals</h2><div class="items">
+<div class="item menu-item" data-name="Macaroni" data-price="60"><span class="name">Macaroni</span><span class="dots"></span><span class="price">₹60</span><button class="add-btn" type="button" onclick="addItem(this)">+ Add</button></div>
+<div class="item menu-item" data-name="Veg Fried Rice" data-price="70"><span class="name">Veg Fried Rice</span><span class="dots"></span><span class="price">₹70</span><button class="add-btn" type="button" onclick="addItem(this)">+ Add</button></div>
+<div class="item menu-item" data-name="Chicken Fried Rice" data-price="110"><span class="name">Chicken Fried Rice</span><span class="dots"></span><span class="price">₹110</span><button class="add-btn" type="button" onclick="addItem(this)">+ Add</button></div>
+<div class="item menu-item" data-name="Chilli Chicken" data-price="250"><span class="name">Chilli Chicken</span><span class="dots"></span><span class="price">₹250</span><button class="add-btn" type="button" onclick="addItem(this)">+ Add</button></div>
+<div class="item menu-item" data-name="Chilli Paneer (Dry / Gravy)" data-price="250"><span class="name">Chilli Paneer (Dry / Gravy)</span><span class="dots"></span><span class="price">₹250</span><button class="add-btn" type="button" onclick="addItem(this)">+ Add</button></div>
+<div class="item menu-item" data-name="Chilli Mushrooms (Dry / Gravy)" data-price="250"><span class="name">Chilli Mushrooms (Dry / Gravy)</span><span class="dots"></span><span class="price">₹250</span><button class="add-btn" type="button" onclick="addItem(this)">+ Add</button></div>
+<div class="item menu-item" data-name="Egg Fried Rice" data-price="110"><span class="name">Egg Fried Rice</span><span class="dots"></span><span class="price">₹110</span><button class="add-btn" type="button" onclick="addItem(this)">+ Add</button></div>
+<div class="item menu-item" data-name="Veg Simple Thali" data-price="80"><span class="name">Veg Simple Thali</span><span class="dots"></span><span class="price">₹80</span><button class="add-btn" type="button" onclick="addItem(this)">+ Add</button></div>
+<div class="item menu-item" data-name="Veg Deluxe Thali" data-price="110"><span class="name">Veg Deluxe Thali</span><span class="dots"></span><span class="price">₹110</span><button class="add-btn" type="button" onclick="addItem(this)">+ Add</button></div>
+<div class="item menu-item" data-name="Egg Thali" data-price="120"><span class="name">Egg Thali</span><span class="dots"></span><span class="price">₹120</span><button class="add-btn" type="button" onclick="addItem(this)">+ Add</button></div>
+</div></section>
+<section class="section"><h2>🫓 Indian Breads</h2><div class="items">
+<div class="item menu-item" data-name="Plain Tawa Roti" data-price="8"><span class="name">Plain Tawa Roti</span><span class="dots"></span><span class="price">₹8</span><button class="add-btn" type="button" onclick="addItem(this)">+ Add</button></div>
+<div class="item menu-item" data-name="Plain Paratha" data-price="25"><span class="name">Plain Paratha</span><span class="dots"></span><span class="price">₹25</span><button class="add-btn" type="button" onclick="addItem(this)">+ Add</button></div>
+<div class="item menu-item" data-name="Lachha Paratha" data-price="25"><span class="name">Lachha Paratha</span><span class="dots"></span><span class="price">₹25</span><button class="add-btn" type="button" onclick="addItem(this)">+ Add</button></div>
+</div></section>
+
+<section class="cart-box" id="food-cart">
+  <h2>🛒 Your Food Cart</h2>
+  <div id="cart-items"><div class="cart-empty">Your Food Cart is empty. Add your favourite food from the menu.</div></div>
+  <div class="total-line"><span>Total Amount</span><span id="cart-total">₹0</span></div>
+  <div class="checkout">
+    <h2>📝 Order Details</h2>
+    <label for="customer-name">Customer Name</label>
+    <input id="customer-name" type="text" placeholder="Enter your name" autocomplete="name">
+    <label for="customer-mobile">Mobile Number</label>
+    <input id="customer-mobile" type="tel" inputmode="tel" placeholder="Enter mobile number" autocomplete="tel">
+    <label for="order-type">Order Type</label>
+    <select id="order-type" onchange="updateLocationLabel()">
+      <option value="Room Service">Room Service</option>
+      <option value="Take Away">Take Away</option>
+      <option value="Delivery">Delivery</option>
+    </select>
+    <label id="location-label" for="customer-location">Location / Room Number</label>
+    <input id="customer-location" type="text" placeholder="Enter room number or address">
+    <div class="location-actions">
+      <button class="action-btn" type="button" onclick="detectLocation()">📍 Detect My Location</button>
+      <button class="action-btn" type="button" onclick="openGoogleMaps()">🗺 Choose on Google Maps</button>
+    </div>
+    <p class="map-note" id="location-status">Location permission is required to detect your current location. You can also paste a Google Maps link or type your address above.</p>
+    <button class="primary-order" type="button" onclick="sendOrder()">Place Order on WhatsApp</button>
+    <a class="secondary-btn" href="tel:8208035657">📞 Call 4AM CAFE</a>
+  </div>
+</section>
+
+<div class="footer">Thank you for choosing 4AM Cafe · Enjoy your meal!</div>
+</main>
+
+<script>
+const foodCart = {};
+function addItem(button){
+  const row = button.closest('.menu-item');
+  const name = row.dataset.name;
+  const price = Number(row.dataset.price);
+  if(!foodCart[name]) foodCart[name] = {price:price, qty:0};
+  foodCart[name].qty += 1;
+  renderCart();
+  document.getElementById('food-cart').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function changeQty(name, delta){
+  if(!foodCart[name]) return;
+  foodCart[name].qty += delta;
+  if(foodCart[name].qty <= 0) delete foodCart[name];
+  renderCart();
+}
+function renderCart(){
+  const holder = document.getElementById('cart-items');
+  const entries = Object.entries(foodCart);
+  if(entries.length === 0){
+    holder.innerHTML = '<div class="cart-empty">Your Food Cart is empty. Add your favourite food from the menu.</div>';
+  } else {
+    holder.innerHTML = entries.map(([name,item]) =>
+      `<div class="cart-row"><span class="cart-name">${escapeHtml(name)}</span><span class="cart-sub">₹${item.price * item.qty}</span><span class="qty-controls"><button class="qty-btn" type="button" aria-label="Decrease ${escapeHtml(name)}" onclick="changeQty(${JSON.stringify(name)},-1)">−</button><b>${item.qty}</b><button class="qty-btn" type="button" aria-label="Increase ${escapeHtml(name)}" onclick="changeQty(${JSON.stringify(name)},1)">+</button></span></div>`
+    ).join('');
+  }
+  const total = entries.reduce((sum,[,item])=>sum + item.price * item.qty,0);
+  document.getElementById('cart-total').textContent = '₹' + total;
+}
+function escapeHtml(value){
+  return String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+function updateLocationLabel(){
+  const type = document.getElementById('order-type').value;
+  const label = document.getElementById('location-label');
+  const input = document.getElementById('customer-location');
+  if(type === 'Room Service'){label.textContent='Room Number / Hotel Location';input.placeholder='Enter room number or hotel location';}
+  else if(type === 'Take Away'){label.textContent='Pickup Note (optional)';input.placeholder='Any pickup note (optional)';}
+  else {label.textContent='Delivery Address / Location';input.placeholder='Enter delivery address or choose on map';}
+}
+function detectLocation(){
+  const status = document.getElementById('location-status');
+  if(!navigator.geolocation){status.textContent='Your browser does not support location detection. Please enter your location manually.';return;}
+  status.textContent='Detecting your location… Please allow location access.';
+  navigator.geolocation.getCurrentPosition(position=>{
+    const lat = position.coords.latitude;
+    const lon = position.coords.longitude;
+    const mapsUrl = `https://www.google.com/maps?q=${lat},${lon}`;
+    document.getElementById('customer-location').value = `https://www.google.com/maps?q=${lat},${lon}`;
+    status.textContent='Location added successfully. You can open the map to check it.';
+    status.dataset.mapsUrl = mapsUrl;
+  },error=>{
+    status.textContent = error.code === 1 ? 'Location permission was denied. Please allow location access or enter your address manually.' : 'Could not detect location. Please try again or enter your address manually.';
+  },{enableHighAccuracy:true,timeout:12000,maximumAge:60000});
+}
+function openGoogleMaps(){
+  const field = document.getElementById('customer-location');
+  const typed = field.value.trim();
+  const url = typed.startsWith('http') ? typed : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(typed || '4AM Cafe');
+  window.open(url,'_blank','noopener');
+  if(!typed) document.getElementById('location-status').textContent='Google Maps opened. Search or choose a place, then copy its address or share link into the Location field.';
+}
+function sendOrder(){
+  const entries = Object.entries(foodCart);
+  if(entries.length === 0){alert('Please add food items to your Food Cart first.');return;}
+  const name = document.getElementById('customer-name').value.trim();
+  const mobile = document.getElementById('customer-mobile').value.trim();
+  const type = document.getElementById('order-type').value;
+  const location = document.getElementById('customer-location').value.trim();
+  if(!name){alert('Please enter your name.');document.getElementById('customer-name').focus();return;}
+  if(!mobile){alert('Please enter your mobile number.');document.getElementById('customer-mobile').focus();return;}
+  if(type !== 'Take Away' && !location){alert('Please enter or detect your location.');document.getElementById('customer-location').focus();return;}
+  const total = entries.reduce((sum,[,item])=>sum + item.price * item.qty,0);
+  const lines = entries.map(([item,{price,qty}])=>`• ${item} x ${qty} = ₹${price*qty}`).join('\n');
+  const message = `Hello 4AM CAFE! I want to place an order.\n\nName: ${name}\nMobile: ${mobile}\nOrder Type: ${type}\nLocation: ${location || 'Take Away'}\n\nOrder:\n${lines}\n\nTotal: ₹${total}`;
+  window.open('https://wa.me/919665367453?text=' + encodeURIComponent(message),'_blank','noopener');
+}
+</script>
+
+</body></html>
